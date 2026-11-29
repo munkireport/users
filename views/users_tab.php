@@ -1,16 +1,6 @@
 <div id="users-tab"></div>
 
-<div id="lister" style="font-size: large; float: right;">
-    <a href="/show/listing/users/users" title="List">
-        <i class="btn btn-default tab-btn fa fa-list-alt"></i>
-    </a>
-</div>
-<div id="report_btn" style="font-size: large; float: right;">
-    <a href="/show/report/users/users_report" title="Report">
-        <i class="btn btn-default tab-btn fa fa-bar-chart-o"></i>
-    </a>
-</div>
-<h2><i class="fa fa-users"></i> <span data-i18n="users.users"></span></h2>
+<h2 data-i18n="users.users"></h2>
 
 <div id="users-msg" data-i18n="listing.loading" class="col-lg-12 text-center"></div>
 
