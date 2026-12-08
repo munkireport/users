@@ -5,6 +5,17 @@
 
 <script>
 $(document).on('appReady', function(){
+
+    // Escape client reported values before they are added to HTML strings
+    var escapeHtml = function(value){
+        return String(value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
     $.getJSON(appUrl + '/module/users/get_tab_data/' + serialNumber, function(data){
 
         // Check if we have data
@@ -45,11 +56,11 @@ $(document).on('appReady', function(){
 
                     else if(prop == 'administrator' && d[prop] == 1){
                         rows = rows + '<tr><th>'+i18n.t('users.'+prop)+'</th><td><span class="label label-danger">'+i18n.t('yes')+'</span></td></tr>';
-                        local_admins = local_admins + d['record_name'] + " (" + d['unique_id'] + ") "
+                        local_admins = local_admins + escapeHtml(d['record_name']) + " (" + escapeHtml(d['unique_id']) + ") "
                     }
                     else if(prop == 'current_user' && (d[prop] !== "" || d[prop] !== null)){
                         // Append current user to client detail table, don't show in client tab
-                        $('#mr-users-table').append('<tr><th>'+i18n.t('users.current_user')+'</th><td>'+d[prop]+'</td></tr>')
+                        $('#mr-users-table').append('<tr><th>'+i18n.t('users.current_user')+'</th><td>'+escapeHtml(d[prop])+'</td></tr>')
                     }
                     else if((prop == 'administrator' || prop == 'autologin_enabled' || prop == 'is_hidden' || prop == 'mdm_managed' || prop == 'mobile_account') && d[prop] == 0){
                         rows = rows + '<tr><th>'+i18n.t('users.'+prop)+'</th><td><span class="label label-success">'+i18n.t('no')+'</span></td></tr>';
@@ -63,7 +74,7 @@ $(document).on('appReady', function(){
                         rows = rows + '<tr><th>'+i18n.t('users.'+prop)+'</th><td><span title="'+moment(date).fromNow()+'">'+moment(date).format('llll')+'</span></td></tr>';
                     }
                     else {
-                        rows = rows + '<tr><th>'+i18n.t('users.'+prop)+'</th><td>'+d[prop]+'</td></tr>';
+                        rows = rows + '<tr><th>'+i18n.t('users.'+prop)+'</th><td>'+escapeHtml(d[prop])+'</td></tr>';
                     }
                 }
 
@@ -71,7 +82,7 @@ $(document).on('appReady', function(){
                 .append($('<h4>')
                     .append($('<i>')
                         .addClass('fa fa-user'))
-                    .append(' '+d.record_name))
+                    .append(' '+escapeHtml(d.record_name)))
                 .append($('<div style="max-width:750px;">')
                     .append($('<table>')
                         .addClass('table table-striped table-condensed')
