@@ -61,5 +61,6 @@
         "autologin_users": "Shows autologin users. Each entry displays the username and count.",
         "secure_token_disabled_users": "Shows users without Secure Token enabled. Each entry displays the username and count.",
         "volume_owner_disabled_users": "Shows users that are not APFS System Volume Owners. Each entry displays the username and count."
-    }
+    },
+    "tooltip_local_admins": "Shows local admin users across all clients. Each entry displays the serial number and count of installations."
 }
